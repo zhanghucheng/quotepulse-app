@@ -2,10 +2,10 @@ export const CONFIG = {
   APP_NAME: "QuotePulse",
   VERSION: "1.0.0",
   FREE_MONTHLY_DOC_LIMIT: 3,
-  // Replace with your live Creem.io checkout links after creating your product
-  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/payment/YOUR_QUOTEPULSE_MONTHLY_ID",
-  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/payment/YOUR_QUOTEPULSE_YEARLY_ID",
-  CREEM_VALIDATE_ENDPOINT: "https://api.creem.io/v1/licenses/validate",
+  // Creem.io reusable Payment Links (Test Mode; switch to Live Mode URLs after KYC approval)
+  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/test/payment/prod_GOZKQZSVnHZ2QCDsGRbSW",
+  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/test/payment/prod_5JYbIjd7fd5q3aaKRY8YNQ",
+  CREEM_VALIDATE_ENDPOINT: "https://test-api.creem.io/v1/licenses/validate",
   LICENSE_PROXY_URL: "",
   SUPPORT_EMAIL: "support@quotepulse.app"
 };
