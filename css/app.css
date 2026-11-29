@@ -1,15 +1,15 @@
 :root {
-  --bg: oklch(0.978 0.004 250);
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-2: #f1f4f9;
-  --border: oklch(0.875 0.01 250);
-  --border-strong: oklch(0.75 0.015 250);
-  --text: oklch(0.185 0.024 252);
-  --muted: oklch(0.43 0.02 252);
-  --primary: oklch(0.46 0.165 258);
-  --primary-hover: oklch(0.39 0.165 258);
-  --green: oklch(0.46 0.125 158);
-  --green-soft: oklch(0.95 0.03 158);
+  --border: #d8dee9;
+  --border-strong: #b4c0d3;
+  --text: #121a28;
+  --muted: #4a5568;
+  --primary: #1b4fd6;
+  --primary-hover: #153fb0;
+  --green: #0e7a52;
+  --green-soft: #ecfdf5;
   --amber: #b45309;
   --brand-accent: #1b4fd6;
   --radius: 10px;
@@ -47,7 +47,7 @@ h1, h2, h3 {
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px;
-  background: color-mix(in oklch, var(--surface) 94%, transparent);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -78,7 +78,7 @@ h1, h2, h3 {
   border-radius: 999px;
 }
 .pill-free { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
-.pill-pro { background: var(--green-soft); color: var(--green); border: 1px solid oklch(0.75 0.08 158); }
+.pill-pro { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
 .pill-local {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -176,7 +176,7 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   border-color: var(--primary);
   background: var(--surface);
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 16%, transparent);
+  box-shadow: 0 0 0 2px rgba(27, 79, 214, 0.16);
 }
 input[type="color"] { height: 40px; padding: 3px 6px; cursor: pointer; }
 #dashSearch { width: 250px; }
@@ -277,7 +277,7 @@ label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--green-soft);
-  border: 1px solid oklch(0.76 0.08 158);
+  border: 1px solid #86efac;
   color: var(--green);
   font-size: 13.5px;
   font-weight: 500;
