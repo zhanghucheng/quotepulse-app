@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhanghucheng.github.io/quotepulse-app/sitemap.xml

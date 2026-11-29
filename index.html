@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuotePulse — 60-Second Quotes, Client E-Sign &amp; Instant PDF Invoices</title>
   <meta name="description" content="Send professional quotes in 60 seconds, collect handwritten mobile e-signatures, and convert approved quotes to PDF invoices in 1 click. Built for solo trades, contractors & freelancers." />
+  <link rel="canonical" href="https://zhanghucheng.github.io/quotepulse-app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QuotePulse — 60-Second Quotes, Mobile E-Sign &amp; PDF Invoices" />
+  <meta property="og:description" content="Create branded quotes in 60 seconds, get mobile handwritten e-signatures, and convert to PDF invoices in 1 click." />
+  <meta property="og:url" content="https://zhanghucheng.github.io/quotepulse-app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuotePulse",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://zhanghucheng.github.io/quotepulse-app/",
+    "description": "Web app for solo contractors, trades, and freelancers to create 60-second quotes, collect mobile handwritten e-signatures, and export PDF invoices.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0a0f1c;
@@ -92,6 +113,7 @@
       <div class="nav-links">
         <a href="#workflow">How It Works</a>
         <a href="#pricing">Pricing</a>
+        <a href="#feedback">Feedback</a>
         <a href="privacy.html">Privacy</a>
         <a class="btn btn-primary" style="padding:8px 16px;font-size:13px;" href="app.html">Launch App Free →</a>
       </div>
@@ -159,7 +181,63 @@
         </div>
       </div>
     </section>
+
+    <section id="feedback" style="max-width:680px;margin:0 auto 72px;">
+      <h2 class="sec-title">Feedback &amp; Feature Requests</h2>
+      <p class="sec-sub">Need a new trade template, currency, or found a bug? Tell us directly.</p>
+      <form id="qpLandingFb" class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <label style="font-size:12.5px;color:var(--muted);">Category
+            <select id="qpLFbCat" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);">
+              <option value="bug">Bug Report</option>
+              <option value="feature">Feature Request</option>
+              <option value="template">Trade Template Request</option>
+              <option value="billing">Billing / Pro Support</option>
+            </select>
+          </label>
+          <label style="font-size:12.5px;color:var(--muted);">Your Email (optional)
+            <input id="qpLFbEmail" type="email" placeholder="you@company.com" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);" />
+          </label>
+        </div>
+        <label style="font-size:12.5px;color:var(--muted);">Message
+          <textarea id="qpLFbMsg" rows="4" required placeholder="Tell us what you need or what broke..." style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-family:inherit;"></textarea>
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Submit Issue on GitHub →</button>
+          <button type="button" id="qpLFbMail" class="btn btn-outline">Send via Email</button>
+        </div>
+        <div id="qpLFbNote" style="font-size:12.5px;color:#34d399;display:none;"></div>
+      </form>
+    </section>
   </main>
+
+  <script>
+    (function() {
+      const form = document.getElementById("qpLandingFb");
+      const getVal = () => ({
+        cat: document.getElementById("qpLFbCat").value,
+        email: document.getElementById("qpLFbEmail").value.trim(),
+        msg: document.getElementById("qpLFbMsg").value.trim()
+      });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { cat, email, msg } = getVal();
+        if (!msg) return;
+        const title = encodeURIComponent(`[${cat}] ${msg.slice(0, 60)}`);
+        const body = encodeURIComponent(`### Feedback\n${msg}\n\n### Context\nSource: Landing Page\n${email ? "Email: " + email : ""}`);
+        const label = encodeURIComponent(cat === "bug" ? "bug" : "user-feedback");
+        window.open(`https://github.com/zhanghucheng/quotepulse-app/issues/new?title=${title}&body=${body}&labels=${label}`, "_blank", "noopener");
+        const n = document.getElementById("qpLFbNote");
+        n.textContent = "Opened pre-filled GitHub Issue! Thank you for your feedback.";
+        n.style.display = "block";
+      });
+      document.getElementById("qpLFbMail").addEventListener("click", () => {
+        const { cat, msg } = getVal();
+        if (!msg) return alert("Please enter your message first.");
+        location.href = `mailto:support@quotepulse.app?subject=${encodeURIComponent("[QuotePulse " + cat + "]")}&body=${encodeURIComponent(msg)}`;
+      });
+    })();
+  </script>
 
   <footer class="container">
     <div>© 2026 QuotePulse. All rights reserved.</div>

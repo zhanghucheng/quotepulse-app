@@ -7,6 +7,9 @@ export const CONFIG = {
   CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/test/payment/prod_5JYbIjd7fd5q3aaKRY8YNQ",
   CREEM_VALIDATE_ENDPOINT: "https://test-api.creem.io/v1/licenses/validate",
   LICENSE_PROXY_URL: "",
+  GITHUB_ISSUES_URL: "https://github.com/zhanghucheng/quotepulse-app/issues/new",
+  // Optional: set a Formspree / Cloudflare Worker URL for inline POST feedback
+  FEEDBACK_ENDPOINT: "",
   SUPPORT_EMAIL: "support@quotepulse.app"
 };
 

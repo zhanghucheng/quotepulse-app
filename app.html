@@ -16,6 +16,7 @@
       <button class="nav-btn active" data-view="dashboard">Dashboard</button>
       <button class="nav-btn" data-view="editor">+ New Quote</button>
       <button class="nav-btn" data-view="settings">Business &amp; Pro</button>
+      <button id="btnOpenFeedback" class="nav-btn" type="button">💬 Feedback</button>
     </nav>
   </header>
 
@@ -272,6 +273,36 @@
       <div class="btn-row mt-12">
         <button id="btnCancelReceipt" class="btn btn-secondary">Cancel</button>
         <button id="btnConfirmReceipt" class="btn btn-primary">Verify &amp; Mark Signed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Feedback & Bug Report -->
+  <div id="feedbackModal" class="modal-backdrop no-print" hidden>
+    <div class="modal-box">
+      <h3>Send Feedback or Report an Issue</h3>
+      <p class="muted">Tell us about a bug, missing template, or feature you need — we ship fast.</p>
+      <div class="grid-2 mt-10">
+        <label>Category
+          <select id="qpFbType">
+            <option value="bug">Bug Report</option>
+            <option value="feature">Feature Request</option>
+            <option value="template">Industry Template Request</option>
+            <option value="billing">Billing / Pro License</option>
+          </select>
+        </label>
+        <label>Your Email (optional)
+          <input id="qpFbEmail" type="email" placeholder="you@company.com" />
+        </label>
+      </div>
+      <label class="mt-8">Details
+        <textarea id="qpFbMsg" rows="4" placeholder="Describe the issue or feature request..."></textarea>
+      </label>
+      <div id="qpFbStatus" class="toast mt-8" hidden></div>
+      <div class="btn-row mt-12">
+        <button id="btnCloseFeedback" class="btn btn-secondary" type="button">Close</button>
+        <button id="btnSubmitFeedback" class="btn btn-primary" type="button">Submit Feedback</button>
+        <button id="btnEmailFeedback" class="btn btn-secondary" type="button">Send via Email</button>
       </div>
     </div>
   </div>

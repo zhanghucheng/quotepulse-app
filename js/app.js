@@ -444,11 +444,54 @@ function escapeAttr(s) {
 }
 
 // Wire events
-document.querySelectorAll(".nav-btn").forEach((b) => {
+document.querySelectorAll(".nav-btn[data-view]").forEach((b) => {
   b.addEventListener("click", () => {
     if (b.dataset.view === "editor") openEditor(null);
     else switchView(b.dataset.view);
   });
+});
+
+// Feedback & Issue Modal
+$("btnOpenFeedback").addEventListener("click", () => {
+  $("qpFbStatus").hidden = true;
+  $("feedbackModal").hidden = false;
+});
+$("btnCloseFeedback").addEventListener("click", () => { $("feedbackModal").hidden = true; });
+$("btnSubmitFeedback").addEventListener("click", async () => {
+  const type = $("qpFbType").value;
+  const email = $("qpFbEmail").value.trim();
+  const msg = $("qpFbMsg").value.trim();
+  if (!msg) return showToast("qpFbStatus", "Please enter your feedback or issue details.", true);
+
+  const meta = `Version: QuotePulse v${CONFIG.VERSION}\nPlan: ${state.isPro ? "Pro" : "Free"}\nDocs Count: ${state.docs.length}${email ? `\nReply Email: ${email}` : ""}`;
+
+  if (CONFIG.FEEDBACK_ENDPOINT) {
+    showToast("qpFbStatus", "Sending feedback...");
+    try {
+      const res = await fetch(CONFIG.FEEDBACK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ product: "QuotePulse", type, message: msg, email, meta })
+      });
+      if (res.ok) {
+        $("qpFbMsg").value = "";
+        return showToast("qpFbStatus", "Thank you! Your feedback has been submitted.");
+      }
+    } catch {}
+  }
+
+  const title = encodeURIComponent(`[${type}] ${msg.slice(0, 60)}`);
+  const body = encodeURIComponent(`### Feedback Details\n${msg}\n\n### Context\n${meta}`);
+  const label = encodeURIComponent(type === "bug" ? "bug" : "user-feedback");
+  window.open(`${CONFIG.GITHUB_ISSUES_URL}?title=${title}&body=${body}&labels=${label}`, "_blank", "noopener");
+  $("qpFbMsg").value = "";
+  showToast("qpFbStatus", "Opened pre-filled GitHub Issue. Thank you!");
+});
+$("btnEmailFeedback").addEventListener("click", () => {
+  const type = $("qpFbType").value;
+  const msg = $("qpFbMsg").value.trim();
+  if (!msg) return showToast("qpFbStatus", "Please enter your feedback first.", true);
+  location.href = `mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent("[QuotePulse " + type + "]")}&body=${encodeURIComponent(msg)}`;
 });
 
 $("btnNewQuoteTop").addEventListener("click", () => openEditor(null));
