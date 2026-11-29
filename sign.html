@@ -8,31 +8,39 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
   <style>
-    :root { --accent: #2563eb; }
+    :root { --accent: #1b4fd6; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      padding: 24px 14px 56px;
-      line-height: 1.5;
+      background: #f7f8fa;
+      background-image:
+        linear-gradient(to right, rgba(18, 26, 40, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 26, 40, 0.028) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #121a28;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 28px 16px 56px;
+      line-height: 1.55;
     }
     [hidden] { display: none !important; }
     .sheet {
       max-width: 760px;
       margin: 0 auto;
       background: #fff;
-      border-radius: 12px;
-      padding: 32px 30px;
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #d8dee9;
+      border-radius: 10px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -18px rgba(18, 26, 40, 0.14);
       border-top: 5px solid var(--accent);
     }
-    .head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 18px; margin-bottom: 18px; flex-wrap: wrap; }
-    .biz-name { font-size: 20px; font-weight: 800; }
-    .sub { font-size: 12.5px; color: #64748b; white-space: pre-line; }
-    .doc-type { font-size: 22px; font-weight: 800; color: var(--accent); text-align: right; }
-    .doc-num { font-family: ui-monospace, monospace; font-size: 13px; color: #475569; text-align: right; }
+    .head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #121a28; padding-bottom: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .biz-name { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; font-weight: 600; }
+    .sub { font-size: 13px; color: #4a5568; white-space: pre-line; }
+    .doc-type { font-family: "Schibsted Grotesk", sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); text-align: right; }
+    .doc-num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: #4a5568; text-align: right; }
     table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; color: #64748b; padding: 8px 6px; border-bottom: 2px solid #e2e8f0; }
     td { padding: 10px 6px; border-bottom: 1px solid #f1f5f9; }
