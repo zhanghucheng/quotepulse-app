@@ -10,7 +10,7 @@ export const CONFIG = {
   GITHUB_ISSUES_URL: "https://github.com/zhanghucheng/quotepulse-app/issues/new",
   // Optional: set a Formspree / Cloudflare Worker URL for inline POST feedback
   FEEDBACK_ENDPOINT: "",
-  SUPPORT_EMAIL: "support@quotepulse.app"
+  SUPPORT_EMAIL: "support@meloza.app"
 };
 
 export const CURRENCIES = {
