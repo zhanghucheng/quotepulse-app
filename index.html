@@ -3,216 +3,1689 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuotePulse — 60-Second Quotes, Client E-Sign &amp; Instant PDF Invoices</title>
-  <meta name="description" content="Send professional quotes in 60 seconds, collect handwritten mobile e-signatures, and convert approved quotes to PDF invoices in 1 click. Built for solo trades, contractors & freelancers." />
+  <title>QuotePulse — Free Quote &amp; Invoice Generator with Mobile E-Sign</title>
+  <meta name="description" content="Create branded quotes in 60 seconds, collect handwritten mobile e-signatures with SHA-256 verification, and convert approved quotes to PDF invoices in one click. Free for solo contractors, trades, and freelancers." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://meloza.app/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#121a28" />
+
+  <!-- Open Graph & Social Cards -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="QuotePulse — 60-Second Quotes, Mobile E-Sign &amp; PDF Invoices" />
-  <meta property="og:description" content="Create branded quotes in 60 seconds, get mobile handwritten e-signatures, and convert to PDF invoices in 1 click." />
+  <meta property="og:site_name" content="QuotePulse" />
+  <meta property="og:title" content="QuotePulse — Free Quote &amp; Invoice Generator with Mobile E-Sign" />
+  <meta property="og:description" content="Send branded quotes in 60 seconds, collect handwritten mobile e-signatures with SHA-256 approval records, and convert to PDF invoices in one click." />
   <meta property="og:url" content="https://meloza.app/" />
+  <meta property="og:image" content="https://meloza.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QuotePulse live quote sheet with handwritten mobile signature and PDF invoice conversion" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuotePulse — 60-Second Quotes, Mobile E-Sign &amp; PDF Invoices" />
+  <meta name="twitter:description" content="Local-first quote, e-signature, and PDF invoice workspace built for solo contractors, trades, and freelancers." />
+  <meta name="twitter:image" content="https://meloza.app/og-image.png" />
+
+  <!-- Fonts: Schibsted Grotesk (display) + IBM Plex Sans (UI/body) + Source Serif 4 (document headings) + IBM Plex Mono (tabular currency/hashes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (JSON-LD @graph for Google Search & AI Engines) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "QuotePulse",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "url": "https://meloza.app/",
-    "description": "Web app for solo contractors, trades, and freelancers to create 60-second quotes, collect mobile handwritten e-signatures, and export PDF invoices.",
-    "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://meloza.app/#website",
+        "name": "QuotePulse",
+        "url": "https://meloza.app/",
+        "description": "Browser-based quote generator, mobile handwritten e-signature link tool, and PDF invoice maker for solo contractors and freelancers."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://meloza.app/#organization",
+        "name": "QuotePulse",
+        "url": "https://meloza.app/",
+        "email": "support@meloza.app",
+        "logo": "https://meloza.app/favicon.svg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://meloza.app/#software",
+        "name": "QuotePulse",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Invoicing & Quoting Software",
+        "operatingSystem": "Web, iOS Safari, Android Chrome, Desktop Browser",
+        "url": "https://meloza.app/",
+        "installUrl": "https://meloza.app/app.html",
+        "publisher": { "@id": "https://meloza.app/#organization" },
+        "description": "Free local-first web app for solo contractors, home-service trades, and freelancers to draft quotes in 60 seconds, share serverless mobile e-signature links with SHA-256 verification, and convert approved quotes into branded PDF invoices.",
+        "featureList": [
+          "Three built-in industry templates for HVAC & Trades, Freelance Web/Design, and Consulting",
+          "Automatic tax, discount, and upfront deposit calculations",
+          "Multi-currency support for USD, EUR, GBP, CAD, and AUD",
+          "Serverless mobile handwritten e-signature links with SHA-256 timestamped approval hash",
+          "One-click conversion from approved quote to printable PDF invoice",
+          "CSV accounting export and JSON workspace backup on Pro"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Starter",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://meloza.app/app.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "QuotePulse Pro Monthly",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.creem.io/test/payment/prod_GOZKQZSVnHZ2QCDsGRbSW"
+          },
+          {
+            "@type": "Offer",
+            "name": "QuotePulse Pro Yearly",
+            "price": "149",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.creem.io/test/payment/prod_5JYbIjd7fd5q3aaKRY8YNQ"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to send a quote, collect a mobile e-signature, and create a PDF invoice with QuotePulse",
+        "totalTime": "PT1M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Draft a quote from a trade template",
+            "text": "Open QuotePulse in your browser, choose an HVAC/Trades, Freelance Web/Design, or Consulting template, adjust line items, tax rate, and upfront deposit percentage."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Share a mobile e-signature link",
+            "text": "Copy the generated serverless e-sign link and text or email it to your client. Your client reviews the totals and signs with their finger on their phone—no client account required."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Convert to a branded PDF invoice",
+            "text": "Record the SHA-256 timestamped approval certificate, convert the approved quote into an invoice in one click, and print or save a clean PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my client need to create an account to e-sign a quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your client opens a single shareable link on their phone or desktop browser, reviews the itemized scope and totals, draws their handwritten signature on the touch canvas, and receives a SHA-256 timestamped approval certificate immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my quotes, client names, and invoices stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuotePulse is local-first. Your business profile, quotes, and invoices are stored directly in your own browser storage. When you generate an e-signature link, the quote payload is encoded inside the link itself rather than saved on third-party servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does QuotePulse compare to Jobber, Joist, or PandaDoc for solo operators?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jobber and PandaDoc are built for multi-person teams and start between $35 and $49 per user each month with long onboarding flows. QuotePulse runs immediately in your browser with zero setup, gives you 3 free quotes and invoices every month, and caps Pro at $19/month or $149/year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which currencies and tax rates are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuotePulse supports USD, EUR, GBP, CAD, and AUD, with editable tax percentages, flat or percentage discounts, and configurable upfront deposit schedules on every quote."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in QuotePulse Free vs. Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free Starter includes up to 3 quotes or invoices per month, shareable mobile e-signature links, clean printable PDFs, all 3 industry templates, and all 5 currencies. Pro ($19/month or $149/year) unlocks unlimited documents, custom business logo without the QuotePulse footer watermark, 1-click CSV accounting export, and full JSON workspace backup and restore."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I back up my workspace or move to another computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pro users can export their entire local workspace as a portable JSON backup file and restore it on another device at any time, plus export paid and pending invoices to CSV for bookkeeping and tax filing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Pro subscriptions billed and canceled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Payments, invoices, and global sales tax or VAT are handled securely by Creem.io as Merchant of Record. You can cancel anytime before your next renewal date, and email support@meloza.app for billing assistance."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
+
+  <!--
+    Design System (derived from architectural field-ledger stationery & drafting ink):
+    - Surface: #f7f8fa drafting paper, #ffffff quote sheet, #121a28 deep drafting slate band
+    - Ink: #121a28 primary (>15:1 contrast), #4a5568 secondary (>6.8:1 contrast)
+    - Accent (interactive action): oklch(0.46 0.16 258) cobalt blueprint ink (#1b4fd6)
+    - Semantic seal (approval only): oklch(0.47 0.13 158) pine stamp ink (#0e7a52)
+    - Display: Schibsted Grotesk | Document Serif: Source Serif 4 | Body: IBM Plex Sans | Numbers: IBM Plex Mono
+    - Signature interaction: Live interactive quote paper sheet with working handwritten signature canvas & real Web Crypto SHA-256 invoice flip right in the hero.
+  -->
   <style>
     :root {
-      --bg: #0a0f1c;
-      --surface: #121929;
-      --surface-2: #1b253b;
-      --border: #273450;
-      --text: #f3f6fc;
-      --muted: #93a3bc;
-      --primary: #3b82f6;
-      --accent: #10b981;
+      --paper: oklch(0.978 0.004 250);
+      --sheet: #ffffff;
+      --slate: oklch(0.185 0.024 252);
+      --slate-elev: oklch(0.235 0.025 252);
+      --ink: oklch(0.185 0.024 252);
+      --ink-muted: oklch(0.43 0.02 252);
+      --ink-on-dark: oklch(0.96 0.006 250);
+      --ink-on-dark-muted: oklch(0.76 0.015 250);
+      --rule: oklch(0.875 0.01 250);
+      --rule-dark: oklch(0.32 0.022 252);
+      --cobalt: oklch(0.46 0.165 258);
+      --cobalt-hover: oklch(0.39 0.165 258);
+      --cobalt-tint: oklch(0.95 0.025 258);
+      --pine: oklch(0.46 0.125 158);
+      --pine-tint: oklch(0.95 0.03 158);
+      --font-display: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Source Serif 4", Georgia, serif;
+      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      font-synthesis: none;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: inherit;
+    }
+    p { text-wrap: pretty; }
+    .mono, td.num, th.num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Skip link for keyboard accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--slate);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 100;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Header */
+    .site-header {
       position: sticky;
       top: 0;
-      background: rgba(10, 15, 28, 0.9);
+      z-index: 40;
+      background: color-mix(in oklch, var(--paper) 92%, transparent);
       backdrop-filter: blur(12px);
-      z-index: 10;
+      border-bottom: 1px solid var(--rule);
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 800; font-size: 19px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; font-weight: 800; }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      border: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a.nav-item {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a.nav-item:hover {
+      color: var(--ink);
+      background: rgba(18, 26, 40, 0.05);
+    }
+
+    /* Buttons (min 44px touch height) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-secondary {
+      background: var(--sheet);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-dark-outline {
+      background: transparent;
+      color: var(--ink-on-dark);
+      border-color: var(--rule-dark);
+    }
+    .btn-dark-outline:hover { border-color: var(--ink-on-dark); }
+
+    /* Hero: Asymmetric split with live interactive drafting sheet */
+    .hero {
+      padding: 56px 0 72px;
+      background-image:
+        linear-gradient(to right, rgba(18, 26, 40, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 26, 40, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-copy {
+      padding-top: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+      line-height: 1.06;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .hero-actions .btn { min-height: 48px; padding: 0 24px; font-size: 15.5px; }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      max-width: 520px;
+    }
+    .fact-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fact-label {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Interactive Quote Paper Sheet (Signature Component) */
+    .workbench {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 42px -18px rgba(18, 26, 40, 0.16), 0 2px 6px rgba(18, 26, 40, 0.04);
+      overflow: hidden;
+      position: relative;
+    }
+    .wb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #f1f4f9;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wb-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .wb-tab {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { opacity: 0.92; }
-    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .hero { padding: 84px 0 60px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(59, 130, 246, 0.14);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.35);
+    .wb-tab[aria-selected="true"] {
+      background: var(--sheet);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .wb-curr {
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      padding: 24px 26px;
+      position: relative;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
       margin-bottom: 18px;
     }
-    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.02em; max-width: 800px; margin: 0 auto 18px; }
-    .hero p { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 auto 30px; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 48px 0; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    .sec-title { text-align: center; font-size: 28px; margin: 64px 0 10px; }
-    .sec-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 34px; }
-    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 760px; margin: 0 auto 72px; }
-    .p-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
-    .p-card.pro { border-color: var(--primary); background: linear-gradient(155deg, rgba(59, 130, 246, 0.12), var(--surface)); }
-    .price { font-size: 38px; font-weight: 800; }
-    .price span { font-size: 14px; color: var(--muted); font-weight: 500; }
-    .plist { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 14px; }
-    .plist strong { color: var(--text); }
-    footer { border-top: 1px solid var(--border); padding: 30px 0; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    .doc-kind {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+    .doc-kind.is-invoice { color: var(--pine); }
+    .doc-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .doc-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .doc-meta strong { color: var(--ink); font-weight: 600; }
+
+    .line-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .line-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .line-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f5;
+      vertical-align: top;
+    }
+    .line-table th.num, .line-table td.num { text-align: right; white-space: nowrap; padding-left: 12px; }
+
+    .totals-box {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    .totals-inner {
+      width: 260px;
+      max-width: 100%;
+      font-size: 14px;
+    }
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      color: var(--ink-muted);
+    }
+    .t-row.grand {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .t-row.deposit {
+      color: var(--cobalt);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    /* Handwritten Signature Area inside Sheet */
+    .sign-area {
+      background: #f8fafc;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .sign-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .sign-prompt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sign-mini-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-btn {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--ink); }
+    .sig-canvas-wrap {
+      position: relative;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 4px;
+      height: 86px;
+      margin-bottom: 10px;
+      touch-action: none;
+    }
+    #demoSigCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .sign-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hash-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hash-readout.verified {
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* Rubber Approval Stamp */
+    .approval-stamp {
+      position: absolute;
+      top: 78px;
+      right: 26px;
+      border: 2.5px solid var(--pine);
+      color: var(--pine);
+      background: color-mix(in oklch, var(--pine-tint) 90%, transparent);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      transform: rotate(-7deg) scale(1.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .approval-stamp.show {
+      opacity: 1;
+      transform: rotate(-7deg) scale(1);
+    }
+
+    /* Section Spacing & Structural Rhythm */
+    section.band { padding: 84px 0; }
+    section.band-white { background: var(--sheet); border-bottom: 1px solid var(--rule); }
+    section.band-paper { background: var(--paper); border-bottom: 1px solid var(--rule); }
+    section.band-slate { background: var(--slate); color: var(--ink-on-dark); }
+
+    .sec-head {
+      max-width: 660px;
+      margin-bottom: 44px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .sec-head p {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+    .band-slate .sec-head p { color: var(--ink-on-dark-muted); }
+
+    /* Chronological Ledger Steps (Real Sequence: 1, 2, 3 — architectural rules, not cards) */
+    .ledger-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--ink);
+    }
+    .ledger-step {
+      padding: 28px 28px 28px 0;
+      border-right: 1px solid var(--rule);
+    }
+    .ledger-step:not(:first-child) { padding-left: 28px; }
+    .ledger-step:last-child { border-right: none; padding-right: 0; }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cobalt);
+      margin-bottom: 14px;
+    }
+    .ledger-step h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .ledger-step p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .step-detail {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Industry Blueprints Showcase (Asymmetric 2-col layout) */
+    .blueprint-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .bp-nav {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+    .bp-btn {
+      text-align: left;
+      padding: 18px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      color: var(--ink);
+      transition: background 0.15s;
+    }
+    .bp-btn:hover { background: rgba(18, 26, 40, 0.03); }
+    .bp-btn[aria-selected="true"] {
+      background: var(--sheet);
+      box-shadow: inset 3px 0 0 var(--cobalt);
+    }
+    .bp-btn-title {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .bp-btn-sub {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .bp-panel {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+    }
+    .bp-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+    .bp-panel-head h3 { font-size: 22px; }
+    .bp-terms {
+      font-size: 14px;
+      color: var(--ink-muted);
+      background: var(--paper);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+    }
+
+    /* Comparison Table on Deep Slate Band */
+    .compare-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-dark);
+      border-radius: var(--radius-md);
+      background: var(--slate-elev);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 15px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .compare-table thead th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-on-dark);
+    }
+    .compare-table tbody td { color: var(--ink-on-dark-muted); }
+    .compare-table tbody td:first-child { color: var(--ink-on-dark); font-weight: 500; }
+    .compare-table .col-qp {
+      background: rgba(59, 130, 246, 0.14);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-footnote {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Pricing: Two-Column Ledger */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 920px;
+    }
+    .plan-box {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-box.pro-box {
+      border: 2px solid var(--cobalt);
+    }
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-cadence {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 15px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .plan-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+    .plan-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--cobalt);
+      border-bottom: 2px solid var(--cobalt);
+      transform: rotate(-45deg);
+    }
+    .plan-list strong { color: var(--ink); }
+    .plan-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* FAQ Accordion (native details for SEO crawlability) */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .faq-list {
+      border-top: 1px solid var(--rule);
+    }
+    .faq-list details {
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-list summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 32px 20px 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      position: relative;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 18px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+    .faq-list details[open] summary::after { content: "−"; color: var(--cobalt); }
+    .faq-list details p {
+      padding: 0 0 20px;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    /* Feedback Form */
+    .fb-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .fb-form {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .fb-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 1px;
+      background: var(--sheet);
+    }
+    .fb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fb-note {
+      font-size: 14px;
+      color: var(--pine);
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--slate);
+      color: var(--ink-on-dark-muted);
+      padding: 44px 0;
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .site-footer a {
+      color: var(--ink-on-dark);
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .blueprint-layout, .faq-grid, .fb-grid { grid-template-columns: 1fr; gap: 32px; }
+      .ledger-steps { grid-template-columns: 1fr; }
+      .ledger-step { border-right: none; border-bottom: 1px solid var(--rule); padding: 24px 0 !important; }
+      .ledger-step:last-child { border-bottom: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a.nav-item { display: none; }
+      .hero { padding: 36px 0 48px; }
+      .hero-facts { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+      .sheet-body { padding: 18px; }
+      .fb-row { grid-template-columns: 1fr; }
+      section.band { padding: 56px 0; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="logo" href="#"><span class="logo-mark">Q</span>QuotePulse</a>
-      <div class="nav-links">
-        <a href="#workflow">How It Works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#feedback">Feedback</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="btn btn-primary" style="padding:8px 16px;font-size:13px;" href="app.html">Launch App Free →</a>
-      </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="QuotePulse home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#121a28"/>
+          <rect x="13" y="11" width="38" height="42" rx="4" fill="#f7f8fa"/>
+          <rect x="20" y="20" width="16" height="3.5" rx="1.5" fill="#1b4fd6"/>
+          <rect x="20" y="28" width="24" height="2.5" rx="1.25" fill="#94a3b8"/>
+          <rect x="20" y="34" width="19" height="2.5" rx="1.25" fill="#94a3b8"/>
+          <path d="M21 44.5c4-4 7 2 11-2s6-2.5 11-1" stroke="#0e7a52" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>QuotePulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-item" href="#workflow">Workflow</a>
+        <a class="nav-item" href="#templates">Templates</a>
+        <a class="nav-item" href="#compare">Compare</a>
+        <a class="nav-item" href="#pricing">Pricing</a>
+        <a class="nav-item" href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="app.html">Launch App Free</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="pill">Built for Solo Contractors, Trades &amp; Independent Freelancers</span>
-      <h1>Send a Quote in 60 Seconds. Get It E-Signed. Invoice in 1 Click.</h1>
-      <p>Stop chasing clients over messy text threads and bloated accounting suites. Create crisp branded quotes, send a mobile e-sign link, and convert approved jobs straight into PDF invoices.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="app.html">Create Your First Quote Free →</a>
-        <a class="btn btn-outline" href="#workflow">See How It Works</a>
+  <main id="main-content">
+    <!-- Hero + Live Interactive Quote-to-Signature Sheet -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Quote in sixty seconds. Signed on their phone.</h1>
+          <p class="hero-lead">
+            QuotePulse is a local-first quoting and invoicing workspace for solo contractors, trades, and independent freelancers. Draft from a trade template, text a serverless mobile e-sign link, and convert approved jobs into branded PDF invoices in one click.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="app.html">Start a Free Quote</a>
+            <a class="btn btn-secondary" href="#pricing">Compare Free and Pro</a>
+          </div>
+          <div class="hero-facts" aria-label="Product specifications">
+            <div>
+              <div class="fact-val">0 signup</div>
+              <div class="fact-label">Opens directly in browser</div>
+            </div>
+            <div>
+              <div class="fact-val">5 currencies</div>
+              <div class="fact-label">USD, EUR, GBP, CAD, AUD</div>
+            </div>
+            <div>
+              <div class="fact-val">SHA-256</div>
+              <div class="fact-label">Timestamped e-sign record</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Paper Sheet Demo -->
+        <div class="workbench" aria-label="Interactive QuotePulse quote and e-signature demo">
+          <div class="wb-toolbar">
+            <div class="wb-tabs" role="tablist" aria-label="Choose a trade template">
+              <button class="wb-tab" type="button" role="tab" aria-selected="true" data-tpl="trades">HVAC Service</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-tpl="freelance">Web Design</button>
+              <button class="wb-tab" type="button" role="tab" aria-selected="false" data-tpl="consulting">Consulting</button>
+            </div>
+            <label>
+              <span class="skip-link">Currency</span>
+              <select id="demoCurrency" class="wb-curr" aria-label="Select currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD (C$)</option>
+                <option value="AUD">AUD (A$)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="sheet-body">
+            <div id="demoStamp" class="approval-stamp" aria-live="polite">
+              APPROVED<br /><span id="demoStampDate"></span>
+            </div>
+
+            <div class="sheet-head">
+              <div>
+                <div id="demoDocKind" class="doc-kind">QUOTE #QP-204</div>
+                <div id="demoDocTitle" class="doc-title">Service Proposal &amp; Quote</div>
+              </div>
+              <div class="doc-meta">
+                <div><strong>Client:</strong> <span id="demoClient">R. Alvarez Residence</span></div>
+                <div><strong>Terms:</strong> <span id="demoTermsShort">30% deposit due on approval</span></div>
+              </div>
+            </div>
+
+            <table class="line-table">
+              <thead>
+                <tr>
+                  <th>Scope item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="demoRows"></tbody>
+            </table>
+
+            <div class="totals-box">
+              <div class="totals-inner mono">
+                <div class="t-row"><span>Subtotal</span><span id="demoSub">$865.00</span></div>
+                <div class="t-row"><span id="demoTaxLabel">Tax (8.25%)</span><span id="demoTax">$71.36</span></div>
+                <div class="t-row grand"><span>Total</span><span id="demoTotal">$936.36</span></div>
+                <div class="t-row deposit"><span id="demoDepLabel">Upfront deposit (30%)</span><span id="demoDep">$280.91</span></div>
+              </div>
+            </div>
+
+            <div class="sign-area">
+              <div class="sign-head">
+                <span class="sign-prompt">Try signing below like a client on their phone</span>
+                <div class="sign-mini-btns">
+                  <button type="button" id="btnSampleSign" class="mini-btn">Sample sign</button>
+                  <button type="button" id="btnClearSign" class="mini-btn">Clear</button>
+                </div>
+              </div>
+              <div class="sig-canvas-wrap">
+                <canvas id="demoSigCanvas"></canvas>
+                <div id="sigPlaceholder" class="sig-placeholder">Draw signature here or press Sample sign</div>
+              </div>
+              <div class="sign-footer">
+                <div id="demoHash" class="hash-readout">Awaiting client signature</div>
+                <button type="button" id="btnConvertDemo" class="btn btn-primary" style="min-height:40px;font-size:14px;padding:0 16px;">Approve &amp; Convert to Invoice</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="note">No credit card required · Works instantly in your browser · Multi-currency (USD / EUR / GBP / CAD / AUD)</div>
     </section>
 
-    <section id="workflow">
-      <h2 class="sec-title">From Estimate to Paid Invoice — Zero Bloat</h2>
-      <p class="sec-sub">Everything a solo operator needs, nothing you don’t.</p>
-      <div class="steps">
-        <div class="card">
-          <h3>⚡ 1. Build in 60 Seconds</h3>
-          <p>Start from proven templates for HVAC/Trades, Freelance Web/Design, or Consulting. Automatic tax, discount, and upfront deposit calculations.</p>
+    <!-- 3-Step Workflow (Real Chronological Sequence) -->
+    <section class="band band-white" id="workflow">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>From field estimate to paid PDF invoice in three steps</h2>
+          <p>No CRM setup, no seat licenses, and no client password prompts. Every job follows the same clean ledger from first draft to final invoice.</p>
         </div>
-        <div class="card">
-          <h3>✍️ 2. Share Mobile E-Sign Link</h3>
-          <p>Send one clean link via text or email. Your client draws their handwritten signature on their phone with a SHA-256 timestamped approval certificate.</p>
+
+        <ol class="ledger-steps" style="list-style:none;">
+          <li class="ledger-step">
+            <div class="step-num">STEP 01</div>
+            <h3>Draft from a ready trade template</h3>
+            <p>Pick HVAC &amp; Home Trades, Freelance Web &amp; Design, or Consulting. Edit line items, quantities, tax rate, and upfront deposit percentage with instant tabular totals.</p>
+            <div class="step-detail">Auto-calculates subtotal, tax, discount, and deposit due</div>
+          </li>
+          <li class="ledger-step">
+            <div class="step-num">STEP 02</div>
+            <h3>Text one mobile e-signature link</h3>
+            <p>Generate a serverless approval link and send it over SMS, WhatsApp, or email. Clients sign with a finger on iOS or Android and get a SHA-256 verification hash.</p>
+            <div class="step-detail">Zero third-party server storage for your client quotes</div>
+          </li>
+          <li class="ledger-step">
+            <div class="step-num">STEP 03</div>
+            <h3>Convert to a branded PDF invoice</h3>
+            <p>Flip any approved quote into an invoice with one click, export a print-ready PDF with your logo and payment notes, and download CSV summaries at tax time.</p>
+            <div class="step-detail">Includes paid revenue tracking and JSON workspace backup</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Built-In Industry Blueprints (SEO Long-Tail Section) -->
+    <section class="band band-paper" id="templates">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Built-in templates for trades, freelancers, and advisors</h2>
+          <p>Start with realistic scopes, tax defaults, and deposit clauses tailored to independent service businesses instead of blank spreadsheets.</p>
         </div>
-        <div class="card">
-          <h3>🧾 3. 1-Click Convert to PDF Invoice</h3>
-          <p>Once approved, flip the quote into a branded PDF invoice with your logo and payment instructions, track paid revenue, and export CSVs at tax time.</p>
+
+        <div class="blueprint-layout">
+          <div class="bp-nav" role="tablist" aria-label="Industry templates">
+            <button class="bp-btn" type="button" role="tab" aria-selected="true" data-bp="trades">
+              <span class="bp-btn-title">HVAC, Plumbing &amp; Home Trades</span>
+              <span class="bp-btn-sub">Diagnostic fee, hourly labor, parts, 8.25% tax, 30% deposit</span>
+            </button>
+            <button class="bp-btn" type="button" role="tab" aria-selected="false" data-bp="freelance">
+              <span class="bp-btn-title">Freelance Web &amp; Design</span>
+              <span class="bp-btn-sub">Milestone scope, revisions cap, 50% kickoff deposit</span>
+            </button>
+            <button class="bp-btn" type="button" role="tab" aria-selected="false" data-bp="consulting">
+              <span class="bp-btn-title">Independent Consulting</span>
+              <span class="bp-btn-sub">Audit deliverable, advisory hours, Net-15 payment terms</span>
+            </button>
+          </div>
+
+          <div class="bp-panel" id="bpPanel">
+            <div class="bp-panel-head">
+              <h3 id="bpTitle">Home Services / HVAC &amp; Trades</h3>
+              <a class="btn btn-secondary" href="app.html">Open in Quote Editor</a>
+            </div>
+            <table class="line-table">
+              <thead>
+                <tr>
+                  <th>Default line item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Unit rate</th>
+                  <th class="num">Line total</th>
+                </tr>
+              </thead>
+              <tbody id="bpRows"></tbody>
+            </table>
+            <div class="bp-terms" id="bpNotes"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
-      <h2 class="sec-title">Built to Pay for Itself on Your First Job</h2>
-      <p class="sec-sub">Try completely free. Upgrade when your business grows.</p>
-      <div class="pricing">
-        <div class="p-card">
-          <div><strong>Free Starter</strong></div>
-          <div class="price">$0 <span>/ month</span></div>
-          <ul class="plist">
-            <li>✓ Up to <strong>3 quotes/invoices</strong> per month</li>
-            <li>✓ Shareable mobile client e-sign links</li>
-            <li>✓ Clean printable PDF export</li>
-            <li>✓ 3 industry templates &amp; multi-currency</li>
-            <li>• Includes subtle "Created with QuotePulse" footer</li>
-          </ul>
-          <a class="btn btn-outline" href="app.html">Start Free Now</a>
+    <!-- Honest Comparison Matrix (Dark Drafting Slate Band) -->
+    <section class="band band-slate" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Why solo operators switch from bloated field-service suites</h2>
+          <p>Enterprise CRM and proposal tools charge for dispatch boards and team seats you never open. QuotePulse focuses strictly on fast quotes, e-signs, and PDF invoices.</p>
         </div>
-        <div class="p-card pro">
-          <div><strong>Pro</strong></div>
-          <div class="price">$19 <span>/ month (or $149/yr)</span></div>
-          <ul class="plist">
-            <li>✓ <strong>Unlimited</strong> quotes, e-signs &amp; invoices</li>
-            <li>✓ <strong>Remove QuotePulse watermark</strong> (your logo &amp; brand color)</li>
-            <li>✓ 1-click CSV accounting &amp; tax export</li>
-            <li>✓ Full JSON workspace backup &amp; restore</li>
-            <li>✓ Priority support &amp; updates</li>
-          </ul>
-          <a class="btn btn-primary" href="app.html#pro">Upgrade to Pro</a>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-qp">QuotePulse</th>
+                <th>Jobber (Core)</th>
+                <th>Joist (Pro)</th>
+                <th>PandaDoc (Starter)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Starting price</td>
+                <td class="col-qp mono">$0 free / $19 mo Pro</td>
+                <td class="mono">$39+ / month</td>
+                <td class="mono">$14–$34 / month</td>
+                <td class="mono">$35 / seat / month</td>
+              </tr>
+              <tr>
+                <td>Time to first sent quote</td>
+                <td class="col-qp">Under 60 seconds, no login</td>
+                <td>Account &amp; onboarding required</td>
+                <td>Mobile app signup required</td>
+                <td>Workspace setup required</td>
+              </tr>
+              <tr>
+                <td>Client e-sign without login</td>
+                <td class="col-qp">Yes, mobile touch canvas + SHA-256</td>
+                <td>Yes (client hub link)</td>
+                <td>Yes (Pro tier)</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Local-first data privacy</td>
+                <td class="col-qp">100% browser storage + serverless link</td>
+                <td>Cloud-hosted</td>
+                <td>Cloud-hosted</td>
+                <td>Cloud-hosted</td>
+              </tr>
+              <tr>
+                <td>1-click quote to PDF invoice</td>
+                <td class="col-qp">Included on Free &amp; Pro</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Add-on / limited</td>
+              </tr>
+              <tr>
+                <td>Multi-currency (5 currencies)</td>
+                <td class="col-qp">USD, EUR, GBP, CAD, AUD</td>
+                <td>Single account currency</td>
+                <td>Region-locked</td>
+                <td>Plan dependent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-footnote">Competitor prices reflect publicly listed entry plans as of 2026 and may vary by billing cycle or region.</p>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section class="band band-white" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Straightforward pricing that pays for itself on job one</h2>
+          <p>Use QuotePulse free every month for small job volumes. Upgrade to Pro when you need unlimited documents, your own branding, and tax-ready CSV exports.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-box">
+            <div class="plan-name">Free Starter</div>
+            <div class="plan-price">$0</div>
+            <div class="plan-cadence">Free forever, no credit card required</div>
+            <ul class="plan-list">
+              <li>Up to <strong>3 quotes or invoices</strong> per month</li>
+              <li>Shareable mobile handwritten e-sign links with SHA-256 hash</li>
+              <li>Clean printable PDF export</li>
+              <li>All 3 trade templates and 5 currencies</li>
+              <li>Includes a subtle QuotePulse footer credit</li>
+            </ul>
+            <div class="plan-ctas">
+              <a class="btn btn-secondary" href="app.html">Start Free in Browser</a>
+            </div>
+          </div>
+
+          <div class="plan-box pro-box">
+            <div class="plan-name">QuotePulse Pro</div>
+            <div class="plan-price">$19</div>
+            <div class="plan-cadence">per month, or $149 per year (save 35%)</div>
+            <ul class="plan-list">
+              <li><strong>Unlimited</strong> quotes, e-signature links, and PDF invoices</li>
+              <li><strong>Remove watermark</strong> and display your business logo and brand color</li>
+              <li>One-click <strong>CSV accounting export</strong> for bookkeeping and taxes</li>
+              <li>Full <strong>JSON workspace backup and restore</strong> across devices</li>
+              <li>Priority email support and new template updates</li>
+            </ul>
+            <div class="plan-ctas">
+              <a class="btn btn-primary" href="https://www.creem.io/test/payment/prod_GOZKQZSVnHZ2QCDsGRbSW" target="_blank" rel="noopener">Upgrade Monthly ($19/mo)</a>
+              <a class="btn btn-secondary" href="https://www.creem.io/test/payment/prod_5JYbIjd7fd5q3aaKRY8YNQ" target="_blank" rel="noopener">Save 35% — Yearly ($149/yr)</a>
+              <a style="text-align:center;font-size:13.5px;color:var(--ink-muted);margin-top:4px;text-decoration:underline;" href="app.html#pro">Already have a license key? Activate inside App</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="feedback" style="max-width:680px;margin:0 auto 72px;">
-      <h2 class="sec-title">Feedback &amp; Feature Requests</h2>
-      <p class="sec-sub">Need a new trade template, currency, or found a bug? Tell us directly.</p>
-      <form id="qpLandingFb" class="card" style="display:flex;flex-direction:column;gap:12px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <label style="font-size:12.5px;color:var(--muted);">Category
-            <select id="qpLFbCat" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);">
-              <option value="bug">Bug Report</option>
-              <option value="feature">Feature Request</option>
-              <option value="template">Trade Template Request</option>
-              <option value="billing">Billing / Pro Support</option>
-            </select>
-          </label>
-          <label style="font-size:12.5px;color:var(--muted);">Your Email (optional)
-            <input id="qpLFbEmail" type="email" placeholder="you@company.com" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);" />
-          </label>
+    <!-- FAQ Section (SEO & GEO Structured Questions) -->
+    <section class="band band-paper" id="faq">
+      <div class="wrap faq-grid">
+        <div class="sec-head" style="margin-bottom:0;">
+          <h2>Frequently asked questions</h2>
+          <p>Clear answers about mobile e-signatures, local-first storage, currencies, and billing.</p>
         </div>
-        <label style="font-size:12.5px;color:var(--muted);">Message
-          <textarea id="qpLFbMsg" rows="4" required placeholder="Tell us what you need or what broke..." style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-family:inherit;"></textarea>
-        </label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Submit Issue on GitHub →</button>
-          <button type="button" id="qpLFbMail" class="btn btn-outline">Send via Email</button>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Does my client need to create an account to e-sign a quote?</summary>
+            <p>No. Your client opens a single shareable link on their phone or desktop browser, reviews the itemized scope and totals, draws their handwritten signature on the touch canvas, and receives a SHA-256 timestamped approval certificate immediately.</p>
+          </details>
+          <details>
+            <summary>Where are my quotes, client names, and invoices stored?</summary>
+            <p>QuotePulse is local-first. Your business profile, quotes, and invoices are stored directly in your own browser storage. When you generate an e-signature link, the quote payload is encoded inside the link itself rather than saved on third-party servers.</p>
+          </details>
+          <details>
+            <summary>How does QuotePulse compare to Jobber, Joist, or PandaDoc?</summary>
+            <p>Jobber and PandaDoc are built for multi-person teams and start between $35 and $49 per user each month with long onboarding flows. QuotePulse runs immediately in your browser with zero setup, gives you 3 free quotes and invoices every month, and caps Pro at $19/month or $149/year.</p>
+          </details>
+          <details>
+            <summary>Which currencies and tax rates are supported?</summary>
+            <p>QuotePulse supports USD, EUR, GBP, CAD, and AUD, with editable tax percentages, discounts, and configurable upfront deposit schedules on every quote.</p>
+          </details>
+          <details>
+            <summary>What is included in QuotePulse Free vs. Pro?</summary>
+            <p>Free Starter includes up to 3 quotes or invoices per month, shareable mobile e-signature links, clean printable PDFs, all 3 industry templates, and all 5 currencies. Pro ($19/month or $149/year) unlocks unlimited documents, custom business logo without the QuotePulse footer watermark, 1-click CSV accounting export, and full JSON workspace backup and restore.</p>
+          </details>
+          <details>
+            <summary>Can I back up my workspace or move to another computer?</summary>
+            <p>Yes. Pro users can export their entire local workspace as a portable JSON backup file and restore it on another device at any time, plus export paid and pending invoices to CSV for bookkeeping and tax filing.</p>
+          </details>
+          <details>
+            <summary>How are Pro subscriptions billed and canceled?</summary>
+            <p>Payments, invoices, and global sales tax or VAT are handled securely by Creem.io as Merchant of Record. You can cancel anytime before your next renewal date, and email <a href="mailto:support@meloza.app" style="color:var(--cobalt);">support@meloza.app</a> for billing assistance.</p>
+          </details>
         </div>
-        <div id="qpLFbNote" style="font-size:12.5px;color:#34d399;display:none;"></div>
-      </form>
+      </div>
+    </section>
+
+    <!-- Direct Feedback & Trade Template Request -->
+    <section class="band band-white" id="feedback">
+      <div class="wrap fb-grid">
+        <div class="sec-head" style="margin-bottom:0;">
+          <h2>Request a trade template or report a bug</h2>
+          <p>Need a plumbing, landscaping, photography, or localized VAT template? Send feedback straight to the maintainer.</p>
+        </div>
+
+        <form id="qpLandingFb" class="fb-form">
+          <div class="fb-row">
+            <div class="field">
+              <label for="qpLFbCat">Category</label>
+              <select id="qpLFbCat">
+                <option value="bug">Bug Report</option>
+                <option value="feature">Feature Request</option>
+                <option value="template">Trade Template Request</option>
+                <option value="billing">Billing / Pro Support</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qpLFbEmail">Your Email (optional)</label>
+              <input id="qpLFbEmail" type="email" placeholder="you@company.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="qpLFbMsg">Message</label>
+            <textarea id="qpLFbMsg" rows="4" required placeholder="Describe the trade template, currency, or bug you encountered..."></textarea>
+          </div>
+          <div class="fb-actions">
+            <button type="submit" class="btn btn-primary">Submit Issue on GitHub</button>
+            <button type="button" id="qpLFbMail" class="btn btn-secondary">Send via Email</button>
+          </div>
+          <div id="qpLFbNote" class="fb-note" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div style="color:var(--ink-on-dark);font-family:var(--font-display);font-weight:700;margin-bottom:4px;">QuotePulse (meloza.app)</div>
+        <div>© 2026 QuotePulse. All rights reserved. Support: <a href="mailto:support@meloza.app">support@meloza.app</a></div>
+      </div>
+      <div class="footer-links" aria-label="Footer links">
+        <a href="app.html">Open App</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://github.com/zhanghucheng/quotepulse-app" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://shoplens.meloza.app/">ShopLens for Shopify</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    (function() {
+    (function () {
+      const CURRENCIES = {
+        USD: { symbol: "$", rate: 1 },
+        EUR: { symbol: "€", rate: 0.92 },
+        GBP: { symbol: "£", rate: 0.79 },
+        CAD: { symbol: "C$", rate: 1.38 },
+        AUD: { symbol: "A$", rate: 1.52 }
+      };
+
+      const DATA = {
+        trades: {
+          label: "Home Services / HVAC & Trades",
+          title: "Service Proposal & Quote",
+          client: "R. Alvarez Residence",
+          taxRate: 8.25,
+          depositPct: 30,
+          notes: "Includes all standard materials, installation labor, and 1-year workmanship warranty. Remaining balance due upon completion.",
+          items: [
+            { desc: "On-site diagnostic inspection & load calculation", qty: 1, price: 120 },
+            { desc: "Equipment installation & system calibration (labor)", qty: 4, price: 115 },
+            { desc: "Replacement parts, fittings & consumables", qty: 1, price: 285 }
+          ]
+        },
+        freelance: {
+          label: "Freelance Web / Design Project",
+          title: "Project Quote",
+          client: "Northline Studio LLC",
+          taxRate: 0,
+          depositPct: 50,
+          notes: "50% deposit due upon approval to schedule kickoff. Includes 2 rounds of revisions. Final files delivered upon balance payment.",
+          items: [
+            { desc: "UI/UX Design & Responsive Landing Page Architecture", qty: 1, price: 1200 },
+            { desc: "Frontend Development & Performance Optimization", qty: 1, price: 1500 },
+            { desc: "Analytics, SEO Metadata & Launch Deployment", qty: 1, price: 350 }
+          ]
+        },
+        consulting: {
+          label: "Consulting / Retainer",
+          title: "Advisory Proposal",
+          client: "Harbor Supply Co.",
+          taxRate: 0,
+          depositPct: 50,
+          notes: "Net-15 payment terms via ACH bank transfer or credit card. Valid for 14 days from issue date.",
+          items: [
+            { desc: "Technical Audit & Architecture Roadmap", qty: 1, price: 1800 },
+            { desc: "Weekly Implementation Advisory (hours)", qty: 8, price: 175 }
+          ]
+        }
+      };
+
+      let activeTpl = "trades";
+      let activeCurr = "USD";
+      let hasDrawn = false;
+      let isConverted = false;
+
+      const fmt = (usdAmount) => {
+        const c = CURRENCIES[activeCurr];
+        const val = usdAmount * c.rate;
+        return c.symbol + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      function renderSheet() {
+        const d = DATA[activeTpl];
+        document.getElementById("demoDocTitle").textContent = isConverted ? d.title.replace("Quote", "Invoice").replace("Proposal", "Invoice") : d.title;
+        document.getElementById("demoClient").textContent = d.client;
+        document.getElementById("demoTermsShort").textContent = d.depositPct + "% deposit due on approval";
+
+        const kindEl = document.getElementById("demoDocKind");
+        kindEl.textContent = isConverted ? "INVOICE #INV-204" : "QUOTE #QP-204";
+        kindEl.classList.toggle("is-invoice", isConverted);
+
+        const tbody = document.getElementById("demoRows");
+        tbody.innerHTML = d.items.map((it) => `
+          <tr>
+            <td>${it.desc}</td>
+            <td class="num">${it.qty}</td>
+            <td class="num">${fmt(it.qty * it.price)}</td>
+          </tr>
+        `).join("");
+
+        const sub = d.items.reduce((s, it) => s + it.qty * it.price, 0);
+        const tax = sub * (d.taxRate / 100);
+        const total = sub + tax;
+        const dep = total * (d.depositPct / 100);
+
+        document.getElementById("demoSub").textContent = fmt(sub);
+        document.getElementById("demoTaxLabel").textContent = "Tax (" + d.taxRate + "%)";
+        document.getElementById("demoTax").textContent = fmt(tax);
+        document.getElementById("demoTotal").textContent = fmt(total);
+        document.getElementById("demoDepLabel").textContent = "Upfront deposit (" + d.depositPct + "%)";
+        document.getElementById("demoDep").textContent = fmt(dep);
+      }
+
+      function renderBlueprint(key) {
+        const d = DATA[key];
+        document.getElementById("bpTitle").textContent = d.label;
+        document.getElementById("bpRows").innerHTML = d.items.map((it) => `
+          <tr>
+            <td>${it.desc}</td>
+            <td class="num">${it.qty}</td>
+            <td class="num">$${it.price.toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
+            <td class="num">$${(it.qty * it.price).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
+          </tr>
+        `).join("");
+        document.getElementById("bpNotes").textContent = "Default terms: " + d.notes;
+      }
+
+      // Signature Canvas setup
+      const canvas = document.getElementById("demoSigCanvas");
+      const ctx = canvas.getContext("2d");
+      const placeholder = document.getElementById("sigPlaceholder");
+      let drawing = false;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(260, Math.floor(rect.width * ratio));
+        canvas.height = Math.floor(rect.height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.strokeStyle = "#121a28";
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+      resizeCanvas();
+      window.addEventListener("resize", () => {
+        if (!hasDrawn) resizeCanvas();
+      });
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      }
+
+      function startDraw(e) {
+        drawing = true;
+        hasDrawn = true;
+        placeholder.style.display = "none";
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function endDraw() { drawing = false; }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+
+      function drawSampleSignature() {
+        resizeCanvas();
+        hasDrawn = true;
+        placeholder.style.display = "none";
+        ctx.strokeStyle = "#121a28";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(34, 58);
+        ctx.bezierCurveTo(46, 18, 62, 22, 58, 56);
+        ctx.bezierCurveTo(55, 66, 76, 36, 92, 46);
+        ctx.bezierCurveTo(104, 54, 114, 34, 128, 48);
+        ctx.bezierCurveTo(138, 57, 152, 32, 168, 44);
+        ctx.bezierCurveTo(182, 54, 198, 40, 224, 42);
+        ctx.stroke();
+      }
+
+      function resetApproval() {
+        isConverted = false;
+        document.getElementById("demoStamp").classList.remove("show");
+        const hashEl = document.getElementById("demoHash");
+        hashEl.textContent = "Awaiting client signature";
+        hashEl.classList.remove("verified");
+        document.getElementById("btnConvertDemo").textContent = "Approve & Convert to Invoice";
+        renderSheet();
+      }
+
+      document.getElementById("btnSampleSign").addEventListener("click", () => {
+        drawSampleSignature();
+      });
+
+      document.getElementById("btnClearSign").addEventListener("click", () => {
+        resizeCanvas();
+        hasDrawn = false;
+        placeholder.style.display = "flex";
+        resetApproval();
+      });
+
+      async function computeSha256(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(str);
+          const digest = await crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return "9f4b2c71e8034d11a6bc8452e90a17c3";
+      }
+
+      document.getElementById("btnConvertDemo").addEventListener("click", async () => {
+        if (!hasDrawn) drawSampleSignature();
+        isConverted = true;
+        renderSheet();
+        const now = new Date();
+        const stampDate = now.toISOString().slice(0, 10);
+        document.getElementById("demoStampDate").textContent = stampDate;
+        document.getElementById("demoStamp").classList.add("show");
+        const payload = `${activeTpl}|${activeCurr}|${now.toISOString()}|${canvas.width}`;
+        const hex = await computeSha256(payload);
+        const hashEl = document.getElementById("demoHash");
+        hashEl.textContent = "SHA-256: " + hex.slice(0, 18) + "...";
+        hashEl.classList.add("verified");
+        document.getElementById("btnConvertDemo").textContent = "Converted to Invoice #INV-204";
+      });
+
+      // Workbench template tabs
+      document.querySelectorAll(".wb-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".wb-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          activeTpl = btn.dataset.tpl;
+          resetApproval();
+        });
+      });
+
+      document.getElementById("demoCurrency").addEventListener("change", (e) => {
+        activeCurr = e.target.value;
+        renderSheet();
+      });
+
+      // Blueprint switcher
+      document.querySelectorAll(".bp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".bp-btn").forEach((b) => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          renderBlueprint(btn.dataset.bp);
+        });
+      });
+
+      // Feedback form handler (preserved GitHub Issues + Email workflow)
       const form = document.getElementById("qpLandingFb");
       const getVal = () => ({
         cat: document.getElementById("qpLFbCat").value,
@@ -228,24 +1701,18 @@
         const label = encodeURIComponent(cat === "bug" ? "bug" : "user-feedback");
         window.open(`https://github.com/zhanghucheng/quotepulse-app/issues/new?title=${title}&body=${body}&labels=${label}`, "_blank", "noopener");
         const n = document.getElementById("qpLFbNote");
-        n.textContent = "Opened pre-filled GitHub Issue! Thank you for your feedback.";
+        n.textContent = "Opened pre-filled GitHub Issue. Thank you for your feedback.";
         n.style.display = "block";
       });
       document.getElementById("qpLFbMail").addEventListener("click", () => {
         const { cat, msg } = getVal();
-        if (!msg) return alert("Please enter your message first.");
+        if (!msg) { alert("Please enter your message first."); return; }
         location.href = `mailto:support@meloza.app?subject=${encodeURIComponent("[QuotePulse " + cat + "]")}&body=${encodeURIComponent(msg)}`;
       });
+
+      renderSheet();
+      renderBlueprint("trades");
     })();
   </script>
-
-  <footer class="container">
-    <div>© 2026 QuotePulse (meloza.app). All rights reserved. · Support: <a href="mailto:support@meloza.app" style="margin-left:4px;">support@meloza.app</a></div>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="app.html">Open App</a>
-    </div>
-  </footer>
 </body>
 </html>
