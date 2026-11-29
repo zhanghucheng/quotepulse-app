@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Approve &amp; E-Sign Quote — QuotePulse</title>
+  <style>
+    :root { --accent: #2563eb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      padding: 24px 14px 56px;
+      line-height: 1.5;
+    }
+    [hidden] { display: none !important; }
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 30px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      border-top: 5px solid var(--accent);
+    }
+    .head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .biz-name { font-size: 20px; font-weight: 800; }
+    .sub { font-size: 12.5px; color: #64748b; white-space: pre-line; }
+    .doc-type { font-size: 22px; font-weight: 800; color: var(--accent); text-align: right; }
+    .doc-num { font-family: ui-monospace, monospace; font-size: 13px; color: #475569; text-align: right; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; color: #64748b; padding: 8px 6px; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 10px 6px; border-bottom: 1px solid #f1f5f9; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .totals { margin-left: auto; max-width: 260px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+    .t-row { display: flex; justify-content: space-between; color: #475569; }
+    .t-grand { border-top: 2px solid #0f172a; padding-top: 8px; margin-top: 4px; font-size: 17px; font-weight: 800; color: #0f172a; }
+    .notes { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #475569; white-space: pre-line; }
+    .sign-box { margin-top: 24px; padding: 18px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1; }
+    .sign-box h3 { font-size: 15px; margin-bottom: 10px; }
+    input[type="text"] { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; margin-bottom: 10px; }
+    .canvas-wrap { background: #fff; border: 1px dashed #94a3b8; border-radius: 8px; position: relative; touch-action: none; }
+    canvas { width: 100%; height: 140px; display: block; cursor: crosshair; }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn { padding: 10px 18px; border-radius: 8px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .approved-box { margin-top: 22px; padding: 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .code-box { margin-top: 10px; width: 100%; padding: 8px; font-family: ui-monospace, monospace; font-size: 11px; border: 1px solid #86efac; border-radius: 6px; background: #fff; color: #0f172a; }
+    .powered { margin-top: 22px; text-align: center; font-size: 12px; color: #94a3b8; }
+    .powered a { color: #64748b; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="errBox" class="sheet" hidden>
+    <h2>Invalid or Incomplete Quote Link</h2>
+    <p class="sub" style="margin-top:8px;">Please ask the sender for a fresh QuotePulse approval link.</p>
+  </div>
+
+  <article id="sheet" class="sheet" hidden>
+    <div class="head">
+      <div>
+        <div id="bizName" class="biz-name"></div>
+        <div id="bizMeta" class="sub"></div>
+      </div>
+      <div>
+        <div id="docType" class="doc-type"></div>
+        <div id="docNum" class="doc-num"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#64748b;">PREPARED FOR</div>
+        <strong id="clientName"></strong>
+        <div id="clientMeta" class="sub"></div>
+      </div>
+      <div style="text-align:right;">
+        <div><strong>Title:</strong> <span id="docTitle"></span></div>
+        <div><strong>Issued:</strong> <span id="issueDate"></span> · <strong>Valid/Due:</strong> <span id="dueDate"></span></div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Amount</th></tr></thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+
+    <div class="totals">
+      <div class="t-row"><span>Subtotal</span><span id="tSub"></span></div>
+      <div id="tDiscRow" class="t-row" hidden><span>Discount</span><span id="tDisc"></span></div>
+      <div id="tTaxRow" class="t-row" hidden><span>Tax</span><span id="tTax"></span></div>
+      <div class="t-row t-grand"><span>Total</span><span id="tTotal"></span></div>
+      <div id="tDepRow" class="t-row" style="color:var(--accent);font-weight:700;" hidden><span>Deposit Due on Approval</span><span id="tDep"></span></div>
+    </div>
+
+    <div id="notesBox" class="notes" hidden></div>
+
+    <section id="signSection" class="sign-box no-print">
+      <h3>Approve &amp; E-Sign This Quote</h3>
+      <input id="signerName" type="text" placeholder="Type your full name" />
+      <div class="canvas-wrap">
+        <canvas id="sigCanvas" width="680" height="140"></canvas>
+      </div>
+      <div class="btn-row">
+        <button id="btnClear" class="btn btn-outline" type="button">Clear Signature</button>
+        <button id="btnApprove" class="btn btn-primary" type="button">✓ Approve &amp; E-Sign Quote</button>
+      </div>
+    </section>
+
+    <section id="approvedSection" class="approved-box" hidden>
+      <strong>✓ Quote Approved &amp; Electronically Signed</strong>
+      <div style="display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <img id="signedImg" style="max-height:56px;background:#fff;border:1px solid #bbf7d0;border-radius:5px;padding:3px;" alt="Signature" />
+        <div style="font-size:12.5px;">
+          <div>Signed by: <strong id="signedName"></strong></div>
+          <div>Timestamp (UTC): <span id="signedTime"></span></div>
+          <div style="font-family:monospace;font-size:11px;">Verification SHA-256: <span id="signedHash"></span></div>
+        </div>
+      </div>
+      <div class="no-print" style="margin-top:12px;">
+        <div style="font-size:12px;font-weight:600;">Send this Signed Receipt Code back to the sender (or print/save your PDF copy):</div>
+        <textarea id="receiptCode" class="code-box" rows="3" readonly></textarea>
+        <div class="btn-row">
+          <button id="btnCopyCode" class="btn btn-primary" type="button">Copy Receipt Code</button>
+          <button id="btnPrintSigned" class="btn btn-outline" type="button">🖨 Save Signed PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="powered no-print">Powered by <a href="index.html">QuotePulse</a> — Free 60-Second Quotes &amp; Mobile E-Sign</div>
+  </article>
+
+  <script>
+    const SYMBOLS = { USD: "$", EUR: "€", GBP: "£", CAD: "C$", AUD: "A$" };
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n, cur) => `${SYMBOLS[cur] || "$"}${Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    function decodePayload(str) {
+      const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/"));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    function encodePayload(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
+    }
+
+    const params = new URLSearchParams(location.search);
+    const raw = params.get("d");
+    let data = null;
+    try {
+      if (!raw) throw new Error();
+      data = decodePayload(raw);
+    } catch {
+      $("errBox").hidden = false;
+    }
+
+    if (data) {
+      $("sheet").hidden = false;
+      if (data.biz?.brandColor) document.documentElement.style.setProperty("--accent", data.biz.brandColor);
+      $("bizName").textContent = data.biz?.name || "Business";
+      $("bizMeta").textContent = [data.biz?.contact, data.biz?.address].filter(Boolean).join("\n");
+      $("docType").textContent = (data.type || "Quote").toUpperCase();
+      $("docNum").textContent = `#${data.number || ""}`;
+      $("clientName").textContent = data.clientName || "Client";
+      $("clientMeta").textContent = [data.clientEmail, data.clientAddr].filter(Boolean).join("\n");
+      $("docTitle").textContent = data.title || "";
+      $("issueDate").textContent = data.issueDate || "";
+      $("dueDate").textContent = data.dueDate || "";
+      $("signerName").value = data.clientName || "";
+
+      const cur = data.currency || "USD";
+      let sub = 0;
+      $("itemsBody").innerHTML = (data.items || []).map((it) => {
+        const amt = (Number(it.qty) || 0) * (Number(it.price) || 0);
+        sub += amt;
+        const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        return `<tr><td>${esc(it.desc)}</td><td class="num">${it.qty}</td><td class="num">${fmt(it.price, cur)}</td><td class="num">${fmt(amt, cur)}</td></tr>`;
+      }).join("");
+
+      const disc = sub * ((Number(data.discount) || 0) / 100);
+      const tax = Math.max(0, sub - disc) * ((Number(data.tax) || 0) / 100);
+      const total = Math.max(0, sub - disc) + tax;
+      const dep = total * ((Number(data.deposit) || 0) / 100);
+
+      $("tSub").textContent = fmt(sub, cur);
+      if (disc > 0) { $("tDiscRow").hidden = false; $("tDisc").textContent = `-${fmt(disc, cur)}`; }
+      if (tax > 0) { $("tTaxRow").hidden = false; $("tTax").textContent = `${fmt(tax, cur)} (${data.tax}%)`; }
+      $("tTotal").textContent = fmt(total, cur);
+      if (dep > 0) { $("tDepRow").hidden = false; $("tDep").textContent = `${fmt(dep, cur)} (${data.deposit}%)`; }
+      if (data.notes) { $("notesBox").hidden = false; $("notesBox").textContent = data.notes; }
+
+      // Canvas signature drawing (mouse + touch)
+      const canvas = $("sigCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+      let drawing = false, hasInk = false;
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+      };
+      const start = (e) => { e.preventDefault(); drawing = true; hasInk = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+
+      $("btnClear").addEventListener("click", () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasInk = false;
+      });
+
+      $("btnApprove").addEventListener("click", async () => {
+        const name = $("signerName").value.trim();
+        if (!name) return alert("Please enter your full name.");
+        if (!hasInk) return alert("Please draw your signature in the box.");
+
+        // Compress signature cleanly at small size for receipt code
+        const tiny = document.createElement("canvas");
+        tiny.width = 240;
+        tiny.height = 60;
+        tiny.getContext("2d").drawImage(canvas, 0, 0, 240, 60);
+        const dataUrl = tiny.toDataURL("image/png");
+        const signedAt = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+        const hash = await sha256Hex(`${data.docId}|${data.number}|${name}|${signedAt}|${total.toFixed(2)}`);
+
+        const receipt = "QPSIG:" + encodePayload({ docId: data.docId, number: data.number, name, signedAt, hash, dataUrl });
+        $("signedImg").src = dataUrl;
+        $("signedName").textContent = name;
+        $("signedTime").textContent = signedAt;
+        $("signedHash").textContent = hash;
+        $("receiptCode").value = receipt;
+
+        $("signSection").hidden = true;
+        $("approvedSection").hidden = false;
+      });
+
+      $("btnCopyCode").addEventListener("click", async () => {
+        await navigator.clipboard?.writeText($("receiptCode").value).catch(() => {});
+        $("btnCopyCode").textContent = "Copied ✓";
+      });
+      $("btnPrintSigned").addEventListener("click", () => window.print());
+    }
+  </script>
+</body>
+</html>

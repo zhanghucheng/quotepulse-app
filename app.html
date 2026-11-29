@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuotePulse App — Quotes, E-Sign &amp; Invoices</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-left">
+      <a href="index.html" class="brand"><span class="logo-mark">Q</span>QuotePulse</a>
+      <span id="planPill" class="pill pill-free">FREE</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="editor">+ New Quote</button>
+      <button class="nav-btn" data-view="settings">Business &amp; Pro</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active no-print">
+      <div class="dash-top">
+        <div>
+          <h1>Your Quotes &amp; Invoices</h1>
+          <p class="muted" id="usageSummary">Free plan: 0 / 3 documents created this month.</p>
+        </div>
+        <div class="dash-actions">
+          <button id="btnImportReceipt" class="btn btn-secondary">✓ Import Signed Receipt</button>
+          <button id="btnExportCsv" class="btn btn-secondary">⬇ Export CSV</button>
+          <button id="btnNewQuoteTop" class="btn btn-primary">+ New Quote</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-lbl">Total Quoted</span><strong id="kpiQuoted">$0.00</strong></div>
+        <div class="kpi"><span class="kpi-lbl">Awaiting Approval</span><strong id="kpiPending">$0.00</strong></div>
+        <div class="kpi"><span class="kpi-lbl">Approved / Invoiced</span><strong id="kpiApproved">$0.00</strong></div>
+        <div class="kpi"><span class="kpi-lbl">Paid Revenue</span><strong id="kpiPaid" class="text-green">$0.00</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="table-head">
+          <div class="filter-pills">
+            <button class="fp active" data-filter="all">All</button>
+            <button class="fp" data-filter="Draft">Draft</button>
+            <button class="fp" data-filter="Sent">Sent</button>
+            <button class="fp" data-filter="Signed">Signed</button>
+            <button class="fp" data-filter="Invoiced">Invoiced</button>
+            <button class="fp" data-filter="Paid">Paid</button>
+          </div>
+          <input id="dashSearch" type="text" placeholder="Search client or doc #..." />
+        </div>
+        <div id="docTableWrap" class="doc-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EDITOR + LIVE PREVIEW -->
+    <section id="view-editor" class="view">
+      <div class="editor-bar no-print">
+        <div class="bar-left">
+          <button id="btnBackDash" class="btn btn-secondary btn-sm">← Back</button>
+          <select id="templatePicker">
+            <option value="">Load Industry Template…</option>
+            <option value="trades">Home Services / HVAC &amp; Trades</option>
+            <option value="freelance">Freelance Web / Design</option>
+            <option value="consulting">Consulting / Retainer</option>
+          </select>
+        </div>
+        <div class="bar-right">
+          <button id="btnSaveDoc" class="btn btn-secondary btn-sm">Save</button>
+          <button id="btnCopySignLink" class="btn btn-primary btn-sm">✍️ Copy Client E-Sign Link</button>
+          <button id="btnConvertInvoice" class="btn btn-secondary btn-sm">⇄ Convert to Invoice</button>
+          <button id="btnPrintPdf" class="btn btn-secondary btn-sm">🖨 Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div id="editorToast" class="toast no-print" hidden></div>
+
+      <div class="editor-grid">
+        <!-- Left Form -->
+        <div class="editor-form no-print">
+          <div class="form-card">
+            <h3>Document Details</h3>
+            <div class="grid-2">
+              <label>Type
+                <select id="fType">
+                  <option value="Quote">Quote</option>
+                  <option value="Invoice">Invoice</option>
+                </select>
+              </label>
+              <label>Status
+                <select id="fStatus">
+                  <option value="Draft">Draft</option>
+                  <option value="Sent">Sent</option>
+                  <option value="Signed">Signed</option>
+                  <option value="Invoiced">Invoiced</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </label>
+              <label>Document # <input id="fNumber" type="text" placeholder="QT-2026-001" /></label>
+              <label>Currency
+                <select id="fCurrency">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="CAD">CAD (C$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                </select>
+              </label>
+              <label>Issue Date <input id="fIssueDate" type="date" /></label>
+              <label>Valid Until / Due Date <input id="fDueDate" type="date" /></label>
+            </div>
+            <label class="mt-8">Title <input id="fTitle" type="text" placeholder="Service Proposal & Quote" /></label>
+          </div>
+
+          <div class="form-card">
+            <h3>Client Information</h3>
+            <div class="grid-2">
+              <label>Client / Company Name <input id="fClientName" type="text" placeholder="Acme Residence / John Smith" /></label>
+              <label>Client Email <input id="fClientEmail" type="email" placeholder="client@example.com" /></label>
+            </div>
+            <label class="mt-8">Client Address / Job Site <input id="fClientAddr" type="text" placeholder="123 Main St, Austin, TX" /></label>
+          </div>
+
+          <div class="form-card">
+            <div class="row-between">
+              <h3>Line Items</h3>
+              <button id="btnAddItem" class="btn btn-secondary btn-sm">+ Add Item</button>
+            </div>
+            <div id="itemsEditor" class="items-editor"></div>
+            <div class="grid-3 mt-10">
+              <label>Tax % <input id="fTax" type="number" min="0" max="50" step="0.01" value="0" /></label>
+              <label>Discount % <input id="fDiscount" type="number" min="0" max="100" step="0.1" value="0" /></label>
+              <label>Deposit % <input id="fDeposit" type="number" min="0" max="100" step="1" value="30" /></label>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Notes &amp; Payment Terms</h3>
+            <textarea id="fNotes" rows="3" placeholder="Payment instructions, warranty, or delivery timeline..."></textarea>
+          </div>
+        </div>
+
+        <!-- Right Live Printable Preview -->
+        <div class="preview-wrap">
+          <article id="docPaper" class="paper">
+            <div class="paper-head">
+              <div class="paper-biz">
+                <img id="pLogo" class="paper-logo" alt="Logo" hidden />
+                <div>
+                  <div id="pBizName" class="paper-biz-name">Your Business Name</div>
+                  <div id="pBizMeta" class="paper-biz-meta">Set your business profile in Settings</div>
+                </div>
+              </div>
+              <div class="paper-doc-meta">
+                <div id="pDocType" class="paper-doc-type">QUOTE</div>
+                <div id="pDocNumber" class="paper-doc-num">#QT-2026-001</div>
+                <div id="pStatusTag" class="paper-status">Draft</div>
+              </div>
+            </div>
+
+            <div class="paper-info-grid">
+              <div>
+                <div class="paper-lbl">PREPARED FOR</div>
+                <div id="pClientName" class="paper-strong">Client Name</div>
+                <div id="pClientEmail" class="paper-sub"></div>
+                <div id="pClientAddr" class="paper-sub"></div>
+              </div>
+              <div class="paper-dates">
+                <div><span class="paper-lbl">TITLE:</span> <span id="pTitle">—</span></div>
+                <div><span class="paper-lbl">ISSUED:</span> <span id="pIssueDate">—</span></div>
+                <div><span class="paper-lbl">DUE / VALID:</span> <span id="pDueDate">—</span></div>
+              </div>
+            </div>
+
+            <table class="paper-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Unit Price</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pItemsBody"></tbody>
+            </table>
+
+            <div class="paper-totals">
+              <div class="tot-row"><span>Subtotal</span><span id="pSubtotal">$0.00</span></div>
+              <div id="pDiscRow" class="tot-row" hidden><span>Discount</span><span id="pDiscount">-$0.00</span></div>
+              <div id="pTaxRow" class="tot-row" hidden><span>Tax</span><span id="pTax">$0.00</span></div>
+              <div class="tot-row tot-grand"><span>Total</span><span id="pTotal">$0.00</span></div>
+              <div id="pDepRow" class="tot-row tot-dep" hidden><span>Required Deposit</span><span id="pDeposit">$0.00</span></div>
+            </div>
+
+            <div id="pNotesWrap" class="paper-notes" hidden>
+              <div class="paper-lbl">NOTES &amp; TERMS</div>
+              <p id="pNotes"></p>
+            </div>
+
+            <div id="pSigWrap" class="paper-sig" hidden>
+              <div class="paper-lbl">CLIENT E-SIGNATURE APPROVAL</div>
+              <div class="sig-row">
+                <img id="pSigImg" class="sig-img" alt="Client Signature" />
+                <div class="sig-meta">
+                  <div>Signed by: <strong id="pSigName"></strong></div>
+                  <div>Timestamp: <span id="pSigTime"></span></div>
+                  <div class="sig-hash">SHA-256: <span id="pSigHash"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="pWatermark" class="paper-watermark">
+              Created with QuotePulse — Fast Quotes &amp; Mobile E-Sign
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SETTINGS & PRO -->
+    <section id="view-settings" class="view no-print">
+      <div class="settings-grid">
+        <div class="form-card">
+          <h3>Business Profile (Shown on PDFs)</h3>
+          <label>Company / Your Name <input id="sBizName" type="text" placeholder="Apex Home Services LLC" /></label>
+          <label class="mt-8">Email &amp; Phone <input id="sBizContact" type="text" placeholder="hello@apexservices.com · (555) 123-4567" /></label>
+          <label class="mt-8">Business Address &amp; Tax ID / VAT <input id="sBizAddr" type="text" placeholder="Austin, TX · EIN / VAT Optional" /></label>
+          <label class="mt-8">Default Payment Instructions <textarea id="sBizPay" rows="2" placeholder="Zelle / ACH / Stripe payment link..."></textarea></label>
+          <div class="grid-2 mt-8">
+            <label>Brand Accent Color <input id="sBrandColor" type="color" value="#2563eb" /></label>
+            <label>Business Logo (Pro removes watermark) <input id="sLogoFile" type="file" accept="image/*" /></label>
+          </div>
+          <div class="btn-row mt-12">
+            <button id="btnSaveBiz" class="btn btn-primary">Save Business Profile</button>
+            <button id="btnBackupJson" class="btn btn-secondary">Backup Data (JSON)</button>
+            <button id="btnRestoreJson" class="btn btn-secondary">Restore JSON</button>
+            <input id="restoreFileInput" type="file" accept="application/json" hidden />
+          </div>
+          <div id="bizToast" class="toast mt-8" hidden></div>
+        </div>
+
+        <div class="form-card pro-card">
+          <h3>QuotePulse Pro ($19/mo or $149/yr)</h3>
+          <p class="muted">Remove the QuotePulse watermark, unlock unlimited monthly quotes/invoices, custom logo branding, and 1-click CSV tax export.</p>
+          <div class="btn-row mt-12">
+            <a id="linkBuyMonthly" class="btn btn-primary" target="_blank" rel="noopener">Get Pro — $19/mo</a>
+            <a id="linkBuyYearly" class="btn btn-secondary" target="_blank" rel="noopener">Save 35% — $149/yr</a>
+          </div>
+          <label class="mt-16">Activate Creem License Key
+            <div class="row-gap mt-4">
+              <input id="sLicenseKey" type="text" placeholder="QP-PRO-XXXX-XXXX" />
+              <button id="btnActivatePro" class="btn btn-secondary">Activate</button>
+            </div>
+          </label>
+          <div id="proToast" class="toast mt-8" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Import Signed Receipt -->
+  <div id="receiptModal" class="modal-backdrop no-print" hidden>
+    <div class="modal-box">
+      <h3>Import Client Signed Receipt Code</h3>
+      <p class="muted">Paste the Signed Receipt Code your client sent back after signing on their phone.</p>
+      <textarea id="receiptInput" rows="4" placeholder="Paste QPSIG:... code here"></textarea>
+      <div id="receiptErr" class="toast err mt-8" hidden></div>
+      <div class="btn-row mt-12">
+        <button id="btnCancelReceipt" class="btn btn-secondary">Cancel</button>
+        <button id="btnConfirmReceipt" class="btn btn-primary">Verify &amp; Mark Signed</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
