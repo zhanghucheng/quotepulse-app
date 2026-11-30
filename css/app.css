@@ -180,7 +180,46 @@ input:focus, select:focus, textarea:focus {
 }
 input[type="color"] { height: 40px; padding: 3px 6px; cursor: pointer; }
 #dashSearch { width: 250px; }
-label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+label, .field-group { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.field-lbl { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.file-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.btn-xs {
+  min-height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+.file-name {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.file-clear {
+  background: none;
+  border: none;
+  color: #b91c1c;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+.file-clear:hover { text-decoration: underline; }
 
 .btn {
   display: inline-flex;

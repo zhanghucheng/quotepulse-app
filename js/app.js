@@ -398,15 +398,31 @@ function renderDashboard() {
   });
 }
 
+function renderLogoPickerState() {
+  const nameEl = $("sLogoFileName");
+  const clearBtn = $("btnClearLogo");
+  if (!nameEl || !clearBtn) return;
+  if (state.business.logoDataUrl) {
+    nameEl.textContent = state.business.logoFileName || "Custom logo saved";
+    nameEl.style.color = "var(--text)";
+    clearBtn.hidden = false;
+  } else {
+    nameEl.textContent = "No file chosen";
+    nameEl.style.color = "";
+    clearBtn.hidden = true;
+  }
+}
+
 function renderSettings() {
   $("sBizName").value = state.business.name || "";
   $("sBizContact").value = state.business.contact || "";
   $("sBizAddr").value = state.business.address || "";
   $("sBizPay").value = state.business.payment || "";
-  $("sBrandColor").value = state.business.brandColor || "#2563eb";
+  $("sBrandColor").value = state.business.brandColor || "#1b4fd6";
   $("sLicenseKey").value = state.licenseKey || "";
   $("linkBuyMonthly").href = CONFIG.CREEM_CHECKOUT_MONTHLY_URL;
   $("linkBuyYearly").href = CONFIG.CREEM_CHECKOUT_YEARLY_URL;
+  renderLogoPickerState();
   updatePlanBadge();
 }
 
@@ -575,13 +591,24 @@ $("btnConvertInvoice").addEventListener("click", () => {
 $("btnPrintPdf").addEventListener("click", () => window.print());
 
 // Business settings
+$("btnChooseLogo").addEventListener("click", () => $("sLogoFile").click());
+$("btnClearLogo").addEventListener("click", () => {
+  state.business.logoDataUrl = "";
+  state.business.logoFileName = "";
+  $("sLogoFile").value = "";
+  saveState();
+  renderLogoPickerState();
+  showToast("bizToast", "Logo removed.");
+});
 $("sLogoFile").addEventListener("change", (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     state.business.logoDataUrl = reader.result;
+    state.business.logoFileName = file.name;
     saveState();
+    renderLogoPickerState();
     showToast("bizToast", "Logo uploaded and saved.");
   };
   reader.readAsDataURL(file);
