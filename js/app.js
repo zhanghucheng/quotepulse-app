@@ -1,4 +1,4 @@
-import { CONFIG, CURRENCIES, TEMPLATES } from "./config.js?v=4";
+import { CONFIG, CURRENCIES, TEMPLATES } from "./config.js?v=5";
 
 const STORE_KEY = "quotepulse_v1_state";
 const $ = (id) => document.getElementById(id);
