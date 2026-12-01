@@ -708,9 +708,25 @@ $("btnConfirmReceipt").addEventListener("click", () => {
   }
 });
 
-// Initial route
+// Initial route (supports #pro and ?template=trades|freelance|consulting deep links)
+const initTemplate = new URLSearchParams(location.search).get("template");
 if (location.hash === "#pro") {
   switchView("settings");
+} else if (initTemplate && TEMPLATES[initTemplate]) {
+  openEditor(null);
+  const doc = getCurrentDoc();
+  if (doc) {
+    const tpl = TEMPLATES[initTemplate];
+    doc.title = tpl.docTitle;
+    doc.tax = tpl.taxRate;
+    doc.deposit = tpl.depositPct;
+    doc.notes = tpl.notes;
+    doc.items = tpl.items.map((x) => ({ ...x }));
+    saveState();
+    loadDocIntoEditor(doc);
+    showToast("editorToast", `Loaded "${tpl.name}" template. Edit client details and send in 60 seconds.`);
+    try { history.replaceState(null, "", "app.html"); } catch {}
+  }
 } else {
   renderDashboard();
 }
