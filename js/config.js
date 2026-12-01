@@ -2,10 +2,10 @@ export const CONFIG = {
   APP_NAME: "QuotePulse",
   VERSION: "1.0.0",
   FREE_MONTHLY_DOC_LIMIT: 3,
-  // Creem.io reusable Payment Links (Test Mode; switch to Live Mode URLs after KYC approval)
-  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/test/payment/prod_GOZKQZSVnHZ2QCDsGRbSW",
-  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/test/payment/prod_5JYbIjd7fd5q3aaKRY8YNQ",
-  CREEM_VALIDATE_ENDPOINT: "https://test-api.creem.io/v1/licenses/validate",
+  // Creem.io reusable Payment Links (Live Mode)
+  CREEM_CHECKOUT_MONTHLY_URL: "https://www.creem.io/payment/prod_7MjdnVZLAy1FQd0IuzYWYz",
+  CREEM_CHECKOUT_YEARLY_URL: "https://www.creem.io/payment/prod_3do0IidORnsMKgoYH9ZlK8",
+  CREEM_VALIDATE_ENDPOINT: "https://api.creem.io/v1/licenses/validate",
   LICENSE_PROXY_URL: "",
   GITHUB_ISSUES_URL: "https://github.com/zhanghucheng/quotepulse-app/issues/new",
   // Optional: set a Formspree / Cloudflare Worker URL for inline POST feedback
